@@ -1,0 +1,407 @@
+App Name: 🌀 Roomsyy
+
+Tagline:
+
+> “Join. Chat. Share. Stay chill, stay safe.”
+
+
+
+Concept Summary:
+Roomsyy is an 18+ semi-anonymous social chat app that blends chatrooms + file sharing + vibes.
+Users can chat using nicknames, share photos, short videos, voice notes, and documents like Telegram or WhatsApp — but with privacy and anonymity as the core.
+
+
+---
+
+🌈 Branding + UI/UX Design
+
+Logo Idea:
+A soft glowing “R” inside a circle with chat bubbles swirling around.
+
+Font & Style:
+
+Poppins for headers
+
+Inter for body text
+
+Rounded corners, soft gradients, floating action buttons
+
+
+Color Theme (Dark Modern):
+
+Use Color Hex
+
+Primary Electric Purple #7B61FF
+Accent Aqua Blue #00C4FF
+Background Charcoal Black #121212
+Self Chat Bubble Gradient Purple → Aqua #7B61FF → #00C4FF
+Others’ Chat Bubble Dark Gray #2C2C38
+Buttons Neon Blue Glow #00FFFF
+
+
+
+---
+
+⚙️ Tech Stack
+
+Frontend: Flutter 3.x
+
+Backend: Firebase
+
+Firestore (real-time DB)
+
+Firebase Auth (anonymous login)
+
+Firebase Storage (for photos/videos/voice)
+
+Firebase Functions (moderation, reports)
+
+Firebase Cloud Messaging (push notifications)
+
+
+
+
+---
+
+🧩 Core Features
+
+1️⃣ Age Verification
+
+Age gate before sign-in (“I am 18+”) → store boolean locally
+
+Redirect under-18 users to info page (no access)
+
+
+
+---
+
+2️⃣ Anonymous Profiles
+
+Random nickname (choose or shuffle)
+
+Avatar selection (AI cartoon / emoji avatar)
+
+No phone/email shown to others
+
+
+Firestore:
+
+users/
+  userId: {
+    nickname, avatar, level, xp, bio, createdAt
+  }
+
+
+---
+
+3️⃣ Create or Join Room
+
+Create a Room Code (6 digits) or join an existing one.
+
+Choose:
+
+Gender Type: Boys / Girls / Mixed
+
+Tags: Music, Fun, Friendship, Gaming, Study
+
+Room Type: Public / Private (code required)
+
+
+
+
+---
+
+4️⃣ Real-Time Chat (Text + Media)
+
+✅ Text chat
+✅ Emoji, GIFs
+✅ Image sharing
+✅ Short videos (≤ 20 sec)
+✅ Voice notes (≤ 60 sec)
+✅ File uploads (PDF, DOC, ≤ 25 MB)
+✅ Typing indicator & message seen tick
+
+Firestore structure:
+
+messages/
+  messageId: {
+    roomId,
+    senderId,
+    text,
+    mediaType: "image" | "video" | "voice" | "file" | "text",
+    mediaUrl,
+    createdAt,
+    flagged: false
+  }
+
+
+---
+
+5️⃣ Media Moderation
+
+All uploads scanned by Cloud Function before showing:
+
+Detect nudity/violence via Google Vision API or SafeSearch
+
+Auto-flag & delete unsafe files
+
+
+3 strikes → auto account ban (Firestore flag)
+
+
+
+---
+
+6️⃣ Voice & Audio Sharing
+
+Record voice in chat → compress & upload
+
+Playback inline (like Telegram)
+
+
+
+---
+
+7️⃣ Mood Tags & Filters
+
+Filter rooms by tag: 💬 Random, ❤️ Crush, 🎮 Gaming, 📚 Study, 🎵 Music
+
+Trending rooms appear on homepage
+
+
+
+---
+
+8️⃣ XP & Levels
+
++2 XP per message
+
++5 XP per media sent (if safe)
+
+Badges unlock at levels 10, 25, 50
+
+Leaderboard per room (Top Roomsyyers)
+
+
+
+---
+
+9️⃣ Safety System
+
+Auto-moderation for chat + media
+
+Manual “Report User”
+
+“Block User” → hides messages permanently
+
+Delete own messages anytime
+
+Optional “Blur Media” mode for unknown users
+
+
+
+---
+
+🔥 10️⃣ Secret Mode (Optional Toggle)
+
+Toggle to chat with random user from open rooms (like Omegle)
+
+Can end anytime
+
+No personal info shared
+
+
+
+---
+
+🧠 Firebase Functions
+
+1. moderateMessage() – checks toxicity via Perspective API
+
+
+2. moderateMedia() – checks SafeSearch content
+
+
+3. autoDeleteOldMedia() – cleans storage (after 15 days)
+
+
+4. awardXP() – adds XP for chat & media
+
+
+5. handleReports() – bans toxic users
+
+
+
+
+---
+
+🔒 Firestore Security Rules (Summary)
+
+match /messages/{msg} {
+  allow read: if true;
+  allow create: if request.auth != null;
+  allow delete: if request.auth.uid == resource.data.senderId;
+}
+match /users/{uid} {
+  allow read, write: if request.auth.uid == uid;
+}
+match /rooms/{roomId} {
+  allow read, write: if request.auth != null;
+}
+
+
+---
+
+📱 UI Screens
+
+1. Splash / Age Check
+
+
+2. Nickname & Avatar Setup
+
+
+3. Home (Trending + Join/Create)
+
+
+4. Create Room
+
+
+5. Join Room
+
+
+6. Chat Room
+
+
+7. Voice Recorder Overlay
+
+
+8. Media Viewer (Image/Video preview)
+
+
+9. Profile Page
+
+
+10. Settings (Privacy, Blocked Users, Report Center)
+
+
+
+
+---
+
+🎨 UI Design Details
+
+Chat Screen:
+
+Rounded gradient bubblesInline media cards (auto-resized)
+
+Hold → Reply / Forward / Report
+
+Swipe → Reply
+
+
+Home Screen:
+
+Gradient background
+
+“Your Rooms” carousel
+
+Floating “+” to create room
+
+
+Voice UI:
+
+Animated soundwave
+
+Play/pause controls
+
+Timer
+
+
+Animations:
+
+Slide transitions
+
+Confetti on level-up
+
+Glow effects on new messages
+
+
+
+
+---
+
+🕐 5-Hour Roadmap (Fast Build)
+
+Hour 1:
+Setup Flutter + Firebase Auth + Firestore structure
+
+Hour 2:
+Build Room creation & join logic
+
+Hour 3:
+Create chat UI + real-time text + media upload
+
+Hour 4:
+Add moderation (Cloud Functions) + XP system
+
+Hour 5:
+Add polish — animations, profile, voice, blur mode
+
+
+---
+
+📜 Legal & Safety Notes
+
+Strict 18+ disclaimer
+
+No nudity or hate speech (auto-detect)
+
+Delete media after 15 days
+
+Allow account deletion
+
+Add “Community Guidelines” page
+
+
+
+---
+
+✅ Final Deliverables
+
+AI must output:
+
+Full Flutter app code
+
+Firebase Firestore + Storage setup
+
+Cloud Functions code for moderation
+
+Example Firestore seed data
+
+App icon, splash, and branding
+
+Example screenshots or preview UI
+
+
+Instruction for AI:
+
+> Build this complete “Roomsyy” app with all text and media chat features, moderation, dark UI, and Firebase backend as described above.
+Include:
+
+Full Flutter folder structure
+
+Firestore rules
+
+Firebase Functions
+
+Sample assets
+
+1 admin account seed
+
+XP & badge system
+
+
+
+
+
+---
