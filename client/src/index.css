@@ -76,7 +76,7 @@
   --chart-4: 175 90% 35%;
   --chart-5: 320 70% 40%;
 
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: Inter, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
@@ -132,17 +132,19 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 240 4% 7%;
+  /* Roomsyy dark theme - charcoal black background */
+  --background: 0 0% 7%;
 
   --foreground: 0 0% 95%;
 
-  --border: 240 4% 15%;
+  --border: 0 0% 15%;
 
-  --card: 240 4% 9%;
+  /* Darker gray for chat bubbles and cards */
+  --card: 240 8% 17%;
 
   --card-foreground: 0 0% 95%;
 
-  --card-border: 240 4% 12%;
+  --card-border: 240 8% 20%;
 
   --sidebar: 240 4% 11%;
 
@@ -166,7 +168,8 @@
 
   --popover-border: 240 4% 16%;
 
-  --primary: 255 85% 68%;
+  /* Electric Purple primary color */
+  --primary: 255 61% 68%;
 
   --primary-foreground: 0 0% 100%;
 
